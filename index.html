@@ -1,0 +1,863 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MISLE | First Information Report</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f6f1ed;color:#38251f}
+.hidden{display:none!important}
+
+:root{
+ --maroon:#641e16;
+ --dark-maroon:#3e1713;
+ --gold:#d9b36e;
+ --cream:#fff8ed;
+}
+
+/* CUSTOM MISLE EMBLEM */
+.brand-emblem{
+ width:58px;height:58px;flex-shrink:0;
+ filter:drop-shadow(0 3px 5px #0003);
+}
+.circle-logo{
+ width:65px;height:65px;border-radius:50%;
+ border:3px solid var(--gold);
+ background:linear-gradient(145deg,#741d17,#310d0b);
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 0 0 3px #ffffff22,0 4px 12px #0004;
+ flex-shrink:0;
+}
+.circle-logo .brand-emblem{width:49px;height:49px}
+.brand-name{font-size:27px;font-weight:900;letter-spacing:4px;color:#f5d99e}
+.brand-subtitle{font-size:10px;letter-spacing:2px;color:#e8c98e;margin-top:3px}
+
+/* LOGIN */
+#loginPage{
+ min-height:100vh;display:flex;justify-content:center;
+ align-items:center;padding:25px;position:relative;overflow:hidden;
+ background:radial-gradient(circle at 20% 20%,#87372a,#641e16 45%,#240d0b);
+}
+.login-watermark{
+ position:absolute;right:4%;bottom:2%;font-size:250px;
+ color:#fff;opacity:.035;pointer-events:none;font-weight:900;
+}
+.login-card{
+ position:relative;z-index:1;width:100%;max-width:430px;
+ padding:35px 32px;background:#fffaf3;border-radius:20px;
+ border:1px solid #e2c38d;box-shadow:0 20px 60px #0006;
+}
+.login-brand{display:flex;align-items:center;justify-content:center;gap:15px}
+.login-brand .brand-emblem{width:76px;height:76px}
+.login-brand .brand-name{font-size:42px;letter-spacing:6px;color:#641e16}
+.login-brand .brand-subtitle{color:#80512d;text-align:center}
+.login-divider{height:2px;background:linear-gradient(90deg,transparent,#c49a55,transparent);margin:22px 0}
+.subtitle{text-align:center;color:#80675d;margin:12px 0 25px}
+label{display:block;font-weight:bold;margin:18px 0 8px}
+input{
+ width:100%;padding:14px;border:1px solid #d7c5ba;
+ border-radius:9px;font-size:16px;
+}
+.primary-btn{
+ width:100%;padding:15px;margin-top:24px;
+ background:#8b2e23;color:white;border:none;
+ border-radius:9px;font-size:16px;font-weight:bold;cursor:pointer;
+}
+.primary-btn:hover{background:#641e16}
+#loginMessage{margin-top:15px;text-align:center;color:#a52a20}
+
+/* LOCATION */
+#locationPage{
+ min-height:100vh;padding:25px;display:flex;
+ flex-direction:column;justify-content:center;align-items:center;
+ background:linear-gradient(135deg,#21100e,#542019,#21100e);
+ color:white;position:relative;overflow:hidden;
+}
+.location-brand{display:flex;align-items:center;gap:15px;margin-bottom:15px}
+.location-brand .brand-emblem{width:75px;height:75px}
+.location-brand .brand-name{font-size:43px}
+.location-heading{
+ font-size:18px;letter-spacing:2px;margin-bottom:30px;text-align:center;
+}
+.location-search{width:100%;max-width:530px}
+.location-search input{
+ border:2px solid #d6ad7b;border-radius:12px;
+ outline:none;background:#fffaf6;
+}
+.location-options{display:flex;flex-direction:column;gap:12px;margin-top:15px}
+.location-option{
+ width:100%;padding:19px;border:1px solid #d6ad7b;
+ border-radius:10px;background:#fff5e8;color:#51241c;
+ font-size:16px;font-weight:bold;text-align:left;cursor:pointer;transition:.25s;
+}
+.location-option:hover{background:#e5c394;transform:translateY(-3px)}
+.no-result{text-align:center;padding:15px;color:#ffe0bd}
+
+/* DASHBOARD THEMES */
+#dashboardPage{min-height:100vh;background:var(--light);color:var(--dark)}
+#dashboardPage.theme-fazilka{--main:#641e16;--light:#f6e8df;--border:#dfc1b2;--dark:#3e1713}
+#dashboardPage.theme-ferozepur{--main:#153e70;--light:#e9f1fc;--border:#b5cce8;--dark:#122d4c}
+#dashboardPage.theme-city{--main:#17613f;--light:#e8f5ed;--border:#b3d9c0;--dark:#16432f}
+#dashboardPage.theme-pscity{--main:#633c83;--light:#f1eafa;--border:#d0b9e6;--dark:#39244e}
+#dashboardPage.theme-pssadar{--main:#a65b16;--light:#fff2df;--border:#e9c38e;--dark:#59300e}
+
+/* HEADER */
+header{
+ background:linear-gradient(110deg,#3e100d,#741f17);
+ color:white;padding:13px 5%;
+ display:flex;justify-content:space-between;align-items:center;gap:15px;
+ border-bottom:3px solid var(--gold);
+}
+.header-brand{display:flex;align-items:center;gap:12px}
+.header-brand .brand-emblem{width:55px;height:55px}
+.header-brand .brand-name{font-size:25px}
+.header-brand .brand-subtitle{font-size:9px}
+.header-location{
+ font-size:14px;text-align:center;font-weight:bold;
+ letter-spacing:1px;color:#f3d9a8;
+}
+.header-actions{display:flex;align-items:center;gap:15px}
+.logout-btn{
+ background:#fff4e5;color:#641e16;border:1px solid var(--gold);
+ padding:10px 17px;border-radius:7px;cursor:pointer;font-weight:bold;
+}
+
+/* DASHBOARD */
+.dashboard{
+ max-width:1100px;margin:0 auto;padding:45px 20px;
+ position:relative;isolation:isolate;overflow:hidden;
+}
+.dashboard:before{
+ content:"MISLE";position:absolute;z-index:-1;
+ font-size:clamp(130px,25vw,260px);font-weight:900;
+ color:var(--main);opacity:.035;right:0;top:30%;
+ transform:rotate(-20deg);pointer-events:none;
+}
+.dashboard:after{
+ content:"";position:absolute;z-index:-1;
+ width:330px;height:330px;border:18px double var(--main);
+ opacity:.035;border-radius:50%;right:5%;top:25%;
+ pointer-events:none;
+}
+.change-location{width:100%;max-width:500px;margin:0 auto 35px}
+.change-location input{border:2px solid var(--border);outline:none}
+.heading{
+ text-align:center;font-size:clamp(25px,5vw,36px);
+ color:var(--main);margin-bottom:12px;animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+ from{text-shadow:0 0 3px var(--border)}
+ to{text-shadow:0 0 18px var(--border)}
+}
+.description{
+ text-align:center;color:var(--dark);opacity:.75;
+ margin-bottom:45px;letter-spacing:2px;
+}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:25px}
+.action-card{
+ min-height:230px;background:#fffdf9;border:2px solid var(--border);
+ border-radius:16px;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;text-align:center;
+ padding:30px;cursor:pointer;transition:.25s;
+ box-shadow:0 8px 25px #00000010;
+}
+.action-card:hover{border-color:var(--main);transform:translateY(-6px)}
+.card-icon{font-size:48px;margin-bottom:20px}
+.action-card h2{color:var(--main);font-size:24px}
+.action-card p{color:var(--dark);opacity:.7;margin-top:12px;font-size:14px}
+.app-btn{
+ padding:12px 16px;border:none;border-radius:8px;
+ background:var(--main,#641e16);color:white;
+ font-weight:bold;cursor:pointer;margin:5px;
+}
+.secondary-btn{
+ padding:12px 16px;border:1px solid var(--main,#641e16);
+ border-radius:8px;background:white;color:var(--main,#641e16);
+ font-weight:bold;cursor:pointer;margin:5px;
+}
+footer{text-align:center;padding:25px;color:var(--dark);opacity:.7}
+
+/* BACK BUTTON */
+.back-dashboard-btn{
+ margin-left:auto;background:#641e16;color:#fff;
+ border:1px solid #4b1711;border-radius:7px;
+ padding:12px 18px;font-size:14px;font-weight:bold;
+ cursor:pointer;box-shadow:0 3px 8px #0002;
+}
+.back-dashboard-btn:hover{background:#3e1713}
+
+/* EDITOR */
+#documentEditor{
+ min-height:100vh;background:#eeeae5;color:#222;position:relative;
+}
+.editor-header{
+ background:linear-gradient(110deg,#3e100d,#741f17);
+ color:white;padding:14px 22px;border-bottom:3px solid var(--gold);
+ box-shadow:0 2px 8px #0002;display:flex;
+ justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.editor-brand{display:flex;align-items:center;gap:12px}
+.editor-brand .brand-emblem{width:48px;height:48px}
+.editor-brand h2{font-size:19px;color:#f6dba5}
+.editor-layout{
+ max-width:1500px;margin:auto;padding:20px;
+ display:grid;grid-template-columns:minmax(0,1fr) 300px;
+ gap:20px;align-items:start;
+}
+.pages-container{min-width:0}
+.paper-page{
+ background:white;width:100%;min-height:650px;margin-bottom:22px;
+ padding:25px;box-shadow:0 3px 12px #0002;border:1px solid #ddd;
+}
+.page-header{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;padding-bottom:12px;border-bottom:1px solid #ddd;margin-bottom:15px;
+}
+.page-number{font-weight:bold}
+.page-select{display:flex;align-items:center;gap:8px;font-size:14px;margin:0}
+.page-select input{width:18px;height:18px}
+.page-text{
+ width:100%;min-height:510px;border:none;outline:none;resize:vertical;
+ font-family:Arial,sans-serif;font-size:16px;line-height:1.8;
+ color:#222;background:white;padding:5px;
+}
+
+/* SELECTION PANEL */
+.selection-panel{
+ position:sticky;top:15px;background:white;border-radius:12px;
+ padding:20px;border:1px solid #ddd;box-shadow:0 5px 20px #0002;
+}
+.selection-panel h3{margin-bottom:12px;color:#641e16}
+.selection-count{
+ padding:12px;background:#f5eadb;border-radius:8px;
+ margin-bottom:15px;font-weight:bold;text-align:center;color:#641e16;
+}
+.selected-list{max-height:230px;overflow-y:auto;margin-bottom:15px}
+.selected-page-item{padding:9px;border-bottom:1px solid #eee;font-size:14px}
+.selection-panel input{margin-bottom:10px}
+.create-save-btn{
+ width:100%;padding:14px 10px;background:#17613f;color:white;
+ border:none;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:10px;
+}
+.create-save-btn:disabled{background:#aaa;cursor:not-allowed}
+.panel-note{font-size:12px;color:#777;margin-top:12px;line-height:1.5}
+.editor-status{color:#17613f;font-weight:bold;text-align:center;margin-top:12px;font-size:13px}
+
+/* WORKSPACE */
+#workspacePanel{
+ min-height:100vh;background:#f1e9df;padding:25px;color:#222;
+ position:relative;overflow:hidden;
+}
+#workspacePanel:before{
+ content:"MISLE";position:fixed;right:2%;bottom:5%;
+ font-size:180px;font-weight:900;color:#641e16;opacity:.035;
+ pointer-events:none;
+}
+.workspace-inner{
+ position:relative;max-width:950px;margin:auto;background:#fffaf3;
+ border:1px solid #dfc1b2;border-radius:12px;padding:25px;
+}
+.workspace-top{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;flex-wrap:wrap;
+}
+.workspace-top h2{color:#641e16}
+.saved-item{
+ padding:17px;border:1px solid #dfc1b2;border-radius:10px;
+ margin-top:12px;display:flex;justify-content:space-between;
+ align-items:center;gap:12px;flex-wrap:wrap;background:white;
+}
+.saved-item h3{margin-bottom:7px;color:#641e16}
+.empty-message{padding:25px;text-align:center;color:#777}
+
+/* VIEW DOCUMENT */
+#viewDocument{min-height:100vh;padding:25px;background:#eeeae5;color:#222}
+.view-panel{
+ max-width:900px;margin:auto;padding:25px;background:#fffaf3;
+ border:1px solid #dfc1b2;border-radius:12px;
+}
+.view-top{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;flex-wrap:wrap;
+}
+.view-top h2{color:#641e16}
+.view-content{
+ width:100%;min-height:550px;padding:18px;margin-top:15px;
+ border:1px solid #ccc;border-radius:8px;font-size:16px;
+ line-height:1.7;resize:vertical;
+}
+
+@media(max-width:850px){
+ .editor-layout{grid-template-columns:1fr}
+ .selection-panel{position:sticky;top:0;z-index:5;order:-1}
+ .selected-list{max-height:130px}
+}
+@media(max-width:650px){
+ .cards{grid-template-columns:1fr}
+ header{padding:12px}
+ .header-brand .brand-name{font-size:19px}
+ .header-brand .brand-subtitle{font-size:7px}
+ .header-brand .brand-emblem{width:42px;height:42px}
+ .circle-logo{width:47px;height:47px}
+ .circle-logo .brand-emblem{width:36px;height:36px}
+ .header-location{font-size:10px}
+ .header-actions{gap:7px}
+ .logout-btn{padding:8px;font-size:11px}
+ .dashboard{padding-top:30px}
+ .paper-page{padding:15px}
+ .editor-header{padding:12px}
+ .editor-brand h2{font-size:14px}
+ .editor-brand .brand-emblem{width:38px;height:38px}
+ .back-dashboard-btn{padding:10px 12px;font-size:12px}
+ .login-card{padding:28px 20px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- REUSABLE CUSTOM MISLE SHIELD EMBLEM -->
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<symbol id="misle-shield" viewBox="0 0 100 115">
+ <path d="M50 4 L91 19 L87 67 Q78 94 50 109 Q22 94 13 67 L9 19 Z"
+ fill="#6b1715" stroke="#e5bd70" stroke-width="4"/>
+ <path d="M50 12 L83 24 L80 65 Q72 88 50 100 Q28 88 20 65 L17 24 Z"
+ fill="none" stroke="#f4d99c" stroke-width="1.5"/>
+ <path d="M50 20 L54 31 L66 31 L57 39 L60 51 L50 44 L40 51 L43 39 L34 31 L46 31 Z"
+ fill="#e8c16e"/>
+ <circle cx="50" cy="61" r="19" fill="#173c62" stroke="#e8c16e" stroke-width="2"/>
+ <text x="50" y="67" text-anchor="middle" font-size="16" font-weight="bold" fill="#f7dfaa">M</text>
+ <path d="M25 76 Q13 57 23 44 M75 76 Q87 57 77 44"
+ fill="none" stroke="#e8c16e" stroke-width="3" stroke-linecap="round"/>
+ <path d="M30 82 Q50 96 70 82" fill="none" stroke="#e8c16e" stroke-width="2"/>
+ <text x="50" y="91" text-anchor="middle" font-size="7" font-weight="bold" fill="#fff1c8">MISLE</text>
+</symbol>
+</svg>
+
+<!-- LOGIN -->
+<section id="loginPage">
+<div class="login-watermark">MISLE</div>
+<div class="login-card">
+ <div class="login-brand">
+  <svg class="brand-emblem"><use href="#misle-shield"/></svg>
+  <div>
+   <div class="brand-name">MISLE</div>
+   <div class="brand-subtitle">RECORD MANAGEMENT</div>
+  </div>
+ </div>
+ <div class="login-divider"></div>
+ <p class="subtitle">Welcome back! Please login.</p>
+ <form id="loginForm">
+  <label for="username">Username</label>
+  <input id="username" type="text" placeholder="Enter username" autocomplete="username" required>
+  <label for="password">Password</label>
+  <input id="password" type="password" placeholder="Enter password" autocomplete="current-password" required>
+  <button class="primary-btn" type="submit">LOGIN</button>
+  <p id="loginMessage"></p>
+ </form>
+</div>
+</section>
+
+<!-- LOCATION -->
+<section id="locationPage" class="hidden">
+<div class="location-brand">
+ <svg class="brand-emblem"><use href="#misle-shield"/></svg>
+ <div>
+  <div class="brand-name">MISLE</div>
+  <div class="brand-subtitle">RECORD MANAGEMENT</div>
+ </div>
+</div>
+<h2 class="location-heading">SELECT DISTRICT / CITY / POLICE STATION</h2>
+<div class="location-search">
+ <input id="locationSearch" placeholder="Search your location..." oninput="filterLocations()">
+ <div class="location-options" id="locationOptions"></div>
+</div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboardPage" class="hidden">
+<header>
+ <div class="header-brand">
+  <svg class="brand-emblem"><use href="#misle-shield"/></svg>
+  <div>
+   <div class="brand-name">MISLE</div>
+   <div class="brand-subtitle">RECORD MANAGEMENT</div>
+  </div>
+ </div>
+
+ <div class="header-location" id="headerLocation"></div>
+
+ <div class="header-actions">
+  <div class="circle-logo">
+   <svg class="brand-emblem"><use href="#misle-shield"/></svg>
+  </div>
+  <button class="logout-btn" onclick="logout()">LOGOUT</button>
+ </div>
+</header>
+
+<main class="dashboard">
+ <div class="change-location">
+  <input id="dashboardSearch" placeholder="Search another location..." oninput="filterDashboardLocations()">
+  <div class="location-options" id="dashboardOptions"></div>
+ </div>
+
+ <h1 class="heading">FIRST INFORMATION REPORT</h1>
+ <p class="description" id="dashboardDescription"></p>
+
+ <div class="cards">
+  <div class="action-card" onclick="openDocuments()">
+   <div class="card-icon">📁</div>
+   <h2>DOCUMENTS</h2>
+   <p>Open 1000 blank writing pages</p>
+  </div>
+
+  <div class="action-card" onclick="openWorkspace()">
+   <div class="card-icon">💾</div>
+   <h2>SAVE WORKSPACE</h2>
+   <p>Open your saved documents</p>
+  </div>
+ </div>
+</main>
+<footer>© 2026 MISLE. All Rights Reserved.</footer>
+</section>
+
+<!-- DOCUMENT EDITOR -->
+<section id="documentEditor" class="hidden">
+<div class="editor-header">
+ <div class="editor-brand">
+  <svg class="brand-emblem"><use href="#misle-shield"/></svg>
+  <h2>MISLE DOCUMENT EDITOR — 1000 PAGES</h2>
+ </div>
+ <button class="back-dashboard-btn" onclick="backToDashboard()">← BACK TO DASHBOARD</button>
+</div>
+
+<div class="editor-layout">
+ <div class="pages-container" id="pagesContainer"></div>
+
+ <aside class="selection-panel">
+  <h3>CREATE DOCUMENT</h3>
+  <div class="selection-count" id="selectionCount">0 PAGES SELECTED</div>
+  <div class="selected-list" id="selectedList">No pages selected yet.</div>
+  <input id="newDocumentName" type="text" placeholder="Enter document name">
+  <button class="create-save-btn" id="createSaveButton" onclick="createAndSaveDocument()" disabled>CREATE DOCUMENT & SAVE</button>
+  <button class="secondary-btn" style="width:100%;margin:12px 0 0" onclick="clearSelection()">CLEAR SELECTION</button>
+  <p class="panel-note">Select any pages. Their contents will be combined into one document and saved in the current location workspace. Other pages will remain unchanged.</p>
+  <p class="editor-status" id="editorStatus"></p>
+ </aside>
+</div>
+</section>
+
+<!-- WORKSPACE -->
+<section id="workspacePanel" class="hidden">
+<div class="workspace-inner">
+ <div class="workspace-top">
+  <h2>MY SAVED WORKSPACE</h2>
+  <button class="back-dashboard-btn" onclick="backToDashboard()">← BACK TO DASHBOARD</button>
+ </div>
+ <p id="workspaceLocation" style="margin-top:12px"></p>
+ <div id="savedDocumentsList"></div>
+</div>
+</section>
+
+<!-- VIEW DOCUMENT -->
+<section id="viewDocument" class="hidden">
+<div class="view-panel">
+ <div class="view-top">
+  <h2 id="viewDocumentTitle">SAVED DOCUMENT</h2>
+  <button class="back-dashboard-btn" onclick="openWorkspace()">← BACK TO WORKSPACE</button>
+ </div>
+ <textarea id="viewDocumentContent" class="view-content" readonly></textarea>
+ <button class="app-btn" onclick="downloadCurrentDocument()">DOWNLOAD DOCUMENT</button>
+</div>
+</section>
+
+<script>
+
+/* DEMO LOGIN */
+const DEMO_USERNAME="SPSINGH";
+const DEMO_PASSWORD="GAJJANSINGH-MISLE";
+
+const loginForm=document.getElementById("loginForm");
+
+loginForm.addEventListener("submit",function(event){
+ event.preventDefault();
+
+ const username=document.getElementById("username").value.trim();
+ const password=document.getElementById("password").value;
+
+ if(username===DEMO_USERNAME && password===DEMO_PASSWORD){
+  sessionStorage.setItem("misleDemoLogin","true");
+  showLocationPage();
+ }else{
+  document.getElementById("loginMessage").textContent="Incorrect username or password!";
+ }
+});
+
+/* LOCATIONS */
+const locations={
+ fazilka:{name:"DISTRICT FAZILKA",theme:"theme-fazilka"},
+ ferozepur:{name:"DISTRICT FEROZEPUR",theme:"theme-ferozepur"},
+ city:{name:"CITY FAZILKA",theme:"theme-city"},
+ pscity:{name:"PS CITY FEROZEPUR",theme:"theme-pscity"},
+ pssadar:{name:"PS SADAR FEROZEPUR",theme:"theme-pssadar"}
+};
+
+/* PAGE CONTROL */
+const pageIds=[
+ "loginPage","locationPage","dashboardPage",
+ "documentEditor","workspacePanel","viewDocument"
+];
+
+function showPage(id){
+ pageIds.forEach(page=>document.getElementById(page).classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+
+function showLocationPage(){
+ showPage("locationPage");
+ document.getElementById("locationSearch").value="";
+ filterLocations();
+}
+
+function selectLocation(key){
+ const location=locations[key];
+ if(!location)return;
+
+ showPage("dashboardPage");
+ document.getElementById("dashboardPage").className=location.theme;
+ document.getElementById("headerLocation").textContent=location.name;
+ document.getElementById("dashboardDescription").textContent=
+  location.name+" • MISLE RECORD MANAGEMENT";
+ document.getElementById("dashboardSearch").value="";
+ sessionStorage.setItem("misleLocation",key);
+ filterDashboardLocations();
+}
+
+/* LOCATION SEARCH */
+function filterLocations(){
+ const search=document.getElementById("locationSearch").value.toLowerCase().trim();
+ const container=document.getElementById("locationOptions");
+ container.innerHTML="";
+
+ const matches=Object.entries(locations).filter(([key,item])=>
+  item.name.toLowerCase().includes(search)
+ );
+
+ if(!matches.length){
+  container.innerHTML='<div class="no-result">No location found</div>';
+  return;
+ }
+
+ matches.forEach(([key,item],index)=>{
+  const button=document.createElement("button");
+  button.className="location-option";
+  button.textContent=String(index+1).padStart(2,"0")+" — "+item.name;
+  button.onclick=()=>selectLocation(key);
+  container.appendChild(button);
+ });
+}
+
+function filterDashboardLocations(){
+ const search=document.getElementById("dashboardSearch").value.toLowerCase().trim();
+ const container=document.getElementById("dashboardOptions");
+ container.innerHTML="";
+ if(!search)return;
+
+ const current=sessionStorage.getItem("misleLocation");
+ const matches=Object.entries(locations).filter(([key,item])=>
+  item.name.toLowerCase().includes(search)&&key!==current
+ );
+
+ if(!matches.length){
+  container.innerHTML='<div class="no-result" style="color:var(--main)">No other location found</div>';
+  return;
+ }
+
+ matches.forEach(([key,item])=>{
+  const button=document.createElement("button");
+  button.className="location-option";
+  button.textContent=item.name;
+  button.onclick=()=>selectLocation(key);
+  container.appendChild(button);
+ });
+}
+
+/* DOCUMENT PAGES */
+let pagesCreated=false;
+
+function openDocuments(){
+ showPage("documentEditor");
+
+ if(!pagesCreated){
+  createBlankPages();
+  pagesCreated=true;
+ }
+
+ updateSelectionPanel();
+}
+
+function createBlankPages(){
+ const container=document.getElementById("pagesContainer");
+ const fragment=document.createDocumentFragment();
+
+ for(let i=1;i<=1000;i++){
+  const page=document.createElement("div");
+  page.className="paper-page";
+
+  const header=document.createElement("div");
+  header.className="page-header";
+
+  const number=document.createElement("span");
+  number.className="page-number";
+  number.textContent="PAGE "+i;
+
+  const label=document.createElement("label");
+  label.className="page-select";
+  label.textContent="SELECT PAGE";
+
+  const checkbox=document.createElement("input");
+  checkbox.type="checkbox";
+  checkbox.className="page-checkbox";
+  checkbox.dataset.page=i;
+  checkbox.addEventListener("change",updateSelectionPanel);
+
+  label.appendChild(checkbox);
+  header.appendChild(number);
+  header.appendChild(label);
+
+  const textarea=document.createElement("textarea");
+  textarea.className="page-text";
+  textarea.dataset.page=i;
+  textarea.placeholder="Write your text here...";
+
+  page.appendChild(header);
+  page.appendChild(textarea);
+  fragment.appendChild(page);
+ }
+
+ container.appendChild(fragment);
+}
+
+/* SELECTION PANEL */
+function updateSelectionPanel(){
+ const selected=document.querySelectorAll(".page-checkbox:checked");
+ const count=selected.length;
+
+ document.getElementById("selectionCount").textContent=
+  count+(count===1?" PAGE SELECTED":" PAGES SELECTED");
+
+ document.getElementById("createSaveButton").disabled=count===0;
+
+ const list=document.getElementById("selectedList");
+ list.innerHTML="";
+
+ if(count===0){
+  list.textContent="No pages selected yet.";
+  return;
+ }
+
+ selected.forEach(box=>{
+  const item=document.createElement("div");
+  item.className="selected-page-item";
+  item.textContent="✓ PAGE "+box.dataset.page;
+  list.appendChild(item);
+ });
+}
+
+/* CLEAR SELECTION */
+function clearSelection(){
+ document.querySelectorAll(".page-checkbox").forEach(box=>box.checked=false);
+ updateSelectionPanel();
+ document.getElementById("editorStatus").textContent=
+  "Selection cleared. Page writing has not been changed.";
+}
+
+/* WORKSPACE STORAGE */
+function getWorkspaceKey(){
+ const locationKey=sessionStorage.getItem("misleLocation");
+ if(!locationKey||!locations[locationKey])return null;
+ return "MISLE_DOCUMENTS_"+locationKey;
+}
+
+function getSavedDocuments(){
+ const key=getWorkspaceKey();
+ if(!key)return [];
+
+ try{
+  const saved=JSON.parse(localStorage.getItem(key)||"[]");
+  return Array.isArray(saved)?saved:[];
+ }catch(error){
+  return [];
+ }
+}
+
+/* CREATE AND SAVE */
+function createAndSaveDocument(){
+ const selected=document.querySelectorAll(".page-checkbox:checked");
+ const name=document.getElementById("newDocumentName").value.trim();
+
+ if(!selected.length){
+  document.getElementById("editorStatus").textContent="Please select at least one page.";
+  return;
+ }
+
+ if(!name){
+  document.getElementById("editorStatus").textContent="Please enter a document name.";
+  document.getElementById("newDocumentName").focus();
+  return;
+ }
+
+ const parts=[];
+ const pageNumbers=[];
+
+ selected.forEach(box=>{
+  const pageNumber=box.dataset.page;
+  const textarea=document.querySelector('.page-text[data-page="'+pageNumber+'"]');
+  parts.push("PAGE "+pageNumber+"\n\n"+textarea.value);
+  pageNumbers.push(Number(pageNumber));
+ });
+
+ const content=parts.join("\n\n----------------------------------------\n\n");
+ const key=getWorkspaceKey();
+
+ if(!key){
+  document.getElementById("editorStatus").textContent="Please select a location first.";
+  return;
+ }
+
+ const documents=getSavedDocuments();
+
+ documents.push({
+  id:Date.now(),
+  name:name,
+  content:content,
+  pages:pageNumbers,
+  location:locations[sessionStorage.getItem("misleLocation")].name,
+  savedAt:new Date().toLocaleString()
+ });
+
+ try{
+  localStorage.setItem(key,JSON.stringify(documents));
+  document.getElementById("editorStatus").textContent="SUCCESS! Document saved to workspace.";
+  document.getElementById("newDocumentName").value="";
+  updateSelectionPanel();
+ }catch(error){
+  document.getElementById("editorStatus").textContent=
+   "Storage limit reached. Download or back up documents before saving more.";
+ }
+}
+
+/* OPEN WORKSPACE */
+function openWorkspace(){
+ const key=sessionStorage.getItem("misleLocation");
+ if(!key||!locations[key])return;
+
+ showPage("workspacePanel");
+ document.getElementById("workspaceLocation").textContent=
+  "LOCATION: "+locations[key].name;
+ renderSavedDocuments();
+}
+
+function renderSavedDocuments(){
+ const container=document.getElementById("savedDocumentsList");
+ const documents=getSavedDocuments();
+ container.innerHTML="";
+
+ if(!documents.length){
+  container.innerHTML='<div class="empty-message">No saved documents yet.</div>';
+  return;
+ }
+
+ documents.forEach(doc=>{
+  const item=document.createElement("div");
+  item.className="saved-item";
+
+  const info=document.createElement("div");
+  const title=document.createElement("h3");
+  title.textContent=doc.name;
+
+  const details=document.createElement("p");
+  details.textContent=doc.location+" • "+doc.savedAt+" • "+
+   (doc.pages||[]).length+" pages";
+
+  info.appendChild(title);
+  info.appendChild(details);
+
+  const actions=document.createElement("div");
+
+  const openButton=document.createElement("button");
+  openButton.className="app-btn";
+  openButton.textContent="OPEN";
+  openButton.onclick=()=>openSavedDocument(doc.id);
+
+  const downloadButton=document.createElement("button");
+  downloadButton.className="secondary-btn";
+  downloadButton.textContent="DOWNLOAD";
+  downloadButton.onclick=()=>downloadDocument(doc);
+
+  actions.appendChild(openButton);
+  actions.appendChild(downloadButton);
+
+  item.appendChild(info);
+  item.appendChild(actions);
+  container.appendChild(item);
+ });
+}
+
+/* VIEW DOCUMENT */
+let activeDocument=null;
+
+function openSavedDocument(id){
+ const doc=getSavedDocuments().find(item=>item.id===id);
+ if(!doc)return;
+
+ activeDocument=doc;
+ showPage("viewDocument");
+ document.getElementById("viewDocumentTitle").textContent=doc.name;
+ document.getElementById("viewDocumentContent").value=doc.content;
+}
+
+/* DOWNLOAD */
+function downloadDocument(doc){
+ const blob=new Blob([doc.content],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement("a");
+
+ link.href=url;
+ link.download=doc.name.replace(/[\\/:*?"<>|]/g,"_")+".txt";
+
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+ URL.revokeObjectURL(url);
+}
+
+function downloadCurrentDocument(){
+ if(activeDocument)downloadDocument(activeDocument);
+}
+
+/* NAVIGATION */
+function backToDashboard(){
+ showPage("dashboardPage");
+}
+
+function logout(){
+ sessionStorage.removeItem("misleDemoLogin");
+ sessionStorage.removeItem("misleLocation");
+ loginForm.reset();
+ document.getElementById("loginMessage").textContent="";
+ showPage("loginPage");
+}
+
+/* RESTORE SESSION */
+if(sessionStorage.getItem("misleDemoLogin")==="true"){
+ showLocationPage();
+}
+
+</script>
+</body>
+</html>
